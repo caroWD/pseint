@@ -1,0 +1,70 @@
+Funcion NumeroReal <- ConvetirNumeroReal ( Mensaje )
+	Definir Bandera Como Logico;
+	Definir Entrada Como Caracter;
+	Definir NumeroReal Como Real;
+	
+	Bandera <- Falso;
+	
+	Mientras !Bandera Hacer
+		Escribir Mensaje;
+		Leer Entrada;
+		Si ValidarNumeroReal(Entrada) = Verdadero Entonces
+			NumeroReal = ConvertirANumero(Entrada);
+			Si NumeroReal > 0 Entonces
+				Bandera = Verdadero;
+			SiNo
+				Escribir "Error: el valor ingresado no puede ser negativo ni cero";
+				Escribir "Vuelva a intentarlo";
+			FinSi
+		SiNo
+			Escribir "Error: el valor ingresado no es un número real";
+			Escribir "Vuelva a intentarlo";
+		Fin Si
+	Fin Mientras
+Fin Funcion
+
+Funcion EsEntero <- ValidarNumeroReal ( Entrada )
+	Definir EsEntero Como Logico;
+	Definir Indice Como Entero;
+	Definir Auxiliar Como Caracter;
+	
+	EsEntero = Verdadero;
+	
+	Para Indice <- 1 Hasta Longitud(Entrada) Con Paso 1 Hacer
+		Auxiliar = Subcadena(Entrada, Longitud(Entrada) - Indice, Longitud(Entrada) - Indice);
+		Si Auxiliar <> "0" Y Auxiliar <> "1" Y Auxiliar <> "2" Y Auxiliar <> "3" Y Auxiliar <> "4" Y Auxiliar <> "5" Y Auxiliar <> "6" Y Auxiliar <> "7" Y Auxiliar <> "8" Y Auxiliar <> "9" Y Auxiliar <> "." Entonces
+			EsEntero = Falso;
+			Indice = Longitud(Entrada) + 1;
+		Fin Si
+	Fin Para
+Fin Funcion
+
+Algoritmo CalcularAreaElipse
+	// Calcular el área de una elipse
+	// E: Semieje mayor y semieje menor
+	// P: Multiplicar PI por semieje mayor por semieje menor
+	// S: Área de la elipse
+	
+	Escribir "* PROGRAMA --------------------- *";
+	Escribir "* Calcular el área de una elipse *";
+	Escribir "* ------------------------------ *";
+	Escribir "Instrucciones:";
+	Escribir "1. Defina el semieje mayor con un número real positivo (ej. 6)";
+	Escribir "2. Defina el semieje menor con un número real positivo (ej. 3.5)";
+	Escribir "* ------------------------------ *";
+	
+	Definir SemiejeMayor, SemiejeMenor, Area Como Real;
+	
+	SemiejeMayor <- ConvetirNumeroReal("Ingrese el valor del semieje mayor (ej. 6):");
+	
+	SemiejeMenor <- ConvetirNumeroReal("Ingrese el valor del semieje menor (ej. 3.5):");
+	
+	Si SemiejeMayor > SemiejeMenor Entonces
+		Area <- PI * SemiejeMayor * SemiejeMenor;
+	SiNo
+		Area <- PI * SemiejeMenor * SemiejeMayor;
+	FinSi
+	
+	Escribir "* SALIDA ----------------------- *";
+	Escribir "El área de la elipse es: ", Area;
+FinAlgoritmo
